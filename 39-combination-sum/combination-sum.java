@@ -1,24 +1,34 @@
 class Solution {
-    public List<List<Integer>> combinationSum(int[] candidates, int target) {
-        List<List<Integer>> res = new ArrayList<>();
+    public List<List<Integer>> combinationSum(int[] arr, int target) {
+        List<List<Integer>> ans = new ArrayList<>();
+        List<Integer> curr = new ArrayList<>();
 
-        makeCombination(candidates, target, 0, new ArrayList<>(), 0, res);
-        return res;        
+        solve(0, arr, target, curr, ans);
+        return ans;
     }
 
-    private void makeCombination(int[] candidates, int target, int idx, List<Integer> comb, int total, List<List<Integer>> res) {
-        if (total == target) {
-            res.add(new ArrayList<>(comb));
-            return;
-        }
-        //pick
+    private void solve(int i, int[] arr, int target,
+                       List<Integer> curr, List<List<Integer>> ans) {
 
-        if (total > target || idx >= candidates.length) {
+        // Base case: Target achieved
+        if (target == 0) {
+            ans.add(new ArrayList<>(curr));
             return;
         }
-        comb.add(candidates[idx]);
-        makeCombination(candidates, target, idx, comb, total + candidates[idx], res);
-        comb.remove(comb.size() - 1);
-        makeCombination(candidates, target, idx + 1, comb, total, res);
-    }    
+
+        // Base case: Invalid combination
+        if (i == arr.length || target < 0) {
+            return;
+        }
+
+        // 1. Pick the current element
+        curr.add(arr[i]);
+        solve(i, arr, target - arr[i], curr, ans);
+
+        // Backtracking
+        curr.remove(curr.size() - 1);
+
+        // 2. Not Pick
+        solve(i + 1, arr, target, curr, ans);
+    }
 }
