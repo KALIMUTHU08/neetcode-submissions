@@ -7,15 +7,10 @@ class Solution {
         String ans = arr[0];
         int t =0;
         int i =0;
-        while(t<k&&i<arr.length){
-            if(mp.get(arr[i])==1){
-                ans = arr[i];
-                t++;
-                if(t==k) return arr[i];
-            }
-            i++;
+        for(String a : arr){
+            if(mp.get(a)==1) k--;
+            if(k==0) return a;
         }
-        
          return "";
     }
 }
